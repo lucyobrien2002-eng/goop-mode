@@ -435,37 +435,41 @@ const OUT = [
 /* Workouts. [name, sets, low reps, high reps, cue, swap, flags]  flags: s = seconds, l = each leg/side, k = knee-sensitive, b = bodyweight is fine, L = lower body (bigger jumps) */
 const PLANS = {
   lucy: {
-    goal:'Keep muscle while the scale comes down: every muscle twice a week, big lifts first.',
-    how:'Lift 3 days: do A, B, C. Got a fourth? Add D. Leave a rest day between A and C.',
+    goal:"Defined waist, tight core and obliques, strong upper body. Legs and glutes stay heavy, on maintenance.",
+    how:"Lift 3 days: do A, B, C. Got a fourth? Add D. A good week is Mon, Tue, Thu, Fri.",
+    notes:[["Progress", "Start with 2 to 3 reps in the tank. When every set hits the top of its range, add weight, core included. After 4 weeks, take an easy week at half the sets."], ["Legs", "Keep the weight heavy, but don't add sets. That holds your muscle and saves energy for core and upper body."], ["Finisher", "10 to 15 minutes of incline treadmill or stairmaster after lifting. Walk 30 to 45 minutes on off days."]],
     days:[
-      { id:'LA', name:'A · Legs + Glutes', ex:[
-        ['Back squat',3,6,8,'Brace, sit between your heels, drive up.','Goblet squat or hack squat','L'],
-        ['Romanian deadlift',3,8,10,'Hips back, soft knees, stop when hamstrings are tight.','Dumbbell RDL','L'],
-        ['Leg press',3,10,12,'Feet mid-platform, lower back stays on the pad.','Walking lunge','L'],
-        ['Seated leg curl',2,10,12,'Slow on the way back.','Lying leg curl','L'],
-        ['Standing calf raise',2,12,15,'Pause at the top.','Seated calf raise','L'],
-        ['Plank',3,30,45,'Squeeze glutes, ribs down.','Dead bug','sb'] ]},
-      { id:'LB', name:'B · Upper Body', ex:[
-        ['Dumbbell bench press',3,6,10,'Shoulder blades pinned, elbows about 45°.','Machine chest press',''],
-        ['Lat pulldown',3,8,10,'Pull elbows to back pockets.','Assisted pull-up',''],
-        ['Seated dumbbell shoulder press',3,8,10,'Ribs down, do not arch.','Machine shoulder press',''],
-        ['Seated cable row',3,8,12,'Chest tall, pause at the squeeze.','Chest-supported row',''],
-        ['Lateral raise',2,12,15,'Light, lead with elbows.','Cable lateral raise',''],
-        ['Curl + triceps pushdown superset',2,10,12,'Back to back, then rest. Log the curl.','Hammer curl + overhead extension',''] ]},
-      { id:'LC', name:'C · Glutes + Full Body', ex:[
-        ['Hip thrust',3,8,10,'Chin tucked, full lockout, pause.','Glute bridge machine','L'],
-        ['Trap-bar deadlift',3,5,6,'Push the floor away, long spine.','Conventional deadlift','L'],
-        ['Bulgarian split squat',2,8,10,'Slight forward lean hits glutes.','Reverse lunge','lL'],
-        ['Incline dumbbell press',3,8,12,'Bench at about 30°.','Push-up',''],
-        ['One-arm dumbbell row',3,8,12,'Elbow to hip.','Cable row','l'],
-        ['Cable crunch',2,10,15,'Curl the ribs, not the hips.','Hanging knee raise',''] ]},
-      { id:'LD', name:'D · Optional: Upper + Glutes', ex:[
-        ['Assisted pull-up',3,6,8,'Log the assistance weight. Less help is progress.','Lat pulldown','A'],
-        ['Machine chest press',3,8,12,'Control the way down.','Dumbbell bench press',''],
-        ['Chest-supported row',3,8,12,'No momentum.','Seated cable row',''],
-        ['Cable kickback',2,12,15,'Small range, hard squeeze.','Hip abduction machine','l'],
-        ['Back extension',2,10,15,'Round slightly, push hips into the pad.','Dumbbell RDL','bL'],
-        ['Rear-delt fly',2,12,15,'Light and slow.','Face pull',''] ]} ]
+      { id:"WA", name:"A · Upper + Core", ex:[
+        ["Dumbbell bench press", 3, 6, 8, "Shoulder blades pinned, elbows about 45°.", "Machine chest press", ""],
+        ["Lat pulldown", 4, 8, 10, "Pull elbows to back pockets.", "Assisted pull-up", ""],
+        ["Seated dumbbell shoulder press", 3, 8, 10, "Ribs down, do not arch.", "Machine shoulder press", ""],
+        ["Lateral raise", 3, 12, 15, "Light, lead with elbows.", "Machine lateral raise", ""],
+        ["Curl + triceps pushdown superset", 3, 10, 12, "Back to back, then rest. Log the curl.", "Hammer curl + overhead extension", ""],
+        ["Cable crunch", 3, 10, 15, "Curl the ribs toward the hips. Hips stay still.", "Machine crunch", ""],
+        ["Pallof press", 3, 10, 12, "Press straight out and do not let the cable turn you.", "Band Pallof press", "l"] ]},
+      { id:"WB", name:"B · Heavy Legs + Obliques", ex:[
+        ["Back squat", 3, 6, 8, "Brace, sit between your heels, drive up.", "Goblet squat or hack squat", "L"],
+        ["Romanian deadlift", 3, 6, 8, "Hips back, soft knees, stop when hamstrings are tight.", "Dumbbell RDL", "L"],
+        ["Hip thrust", 2, 8, 10, "Chin tucked, full lockout, pause.", "Glute bridge machine", "L"],
+        ["Hanging knee raise", 3, 8, 12, "Curl the hips up, no swinging. Log 0 for bodyweight.", "Captain's chair knee raise", "b"],
+        ["Cable woodchop", 3, 10, 12, "Turn through the ribs, arms long, slow on the way back.", "Band woodchop", "l"],
+        ["Side plank", 2, 30, 45, "Hips high, straight line from head to heels.", "Side plank from the knees", "slb"] ]},
+      { id:"WC", name:"C · Back, Arms + Core", ex:[
+        ["Assisted pull-up", 3, 6, 8, "Log the assistance weight. Less help is progress.", "Wide-grip lat pulldown", "A"],
+        ["One-arm dumbbell row", 3, 8, 10, "Elbow to hip.", "Cable row", "l"],
+        ["Incline dumbbell press", 3, 8, 10, "Bench at about 30°.", "Machine incline press", ""],
+        ["Cable lateral raise", 3, 12, 15, "Cable low and behind you, lead with the elbow.", "Dumbbell lateral raise", "l"],
+        ["Face pull", 2, 12, 15, "Pull to eye level, elbows high.", "Rear-delt fly", ""],
+        ["Hammer curl + overhead triceps superset", 3, 10, 12, "Back to back, then rest. Log the curl.", "Dumbbell curl + pushdown", ""],
+        ["Cable crunch", 3, 10, 15, "Curl the ribs toward the hips. Hips stay still.", "Machine crunch", ""],
+        ["Side plank", 2, 30, 45, "Hips high, straight line from head to heels.", "Side plank from the knees", "slb"] ]},
+      { id:"WD", name:"D · Optional: Deadlift + Core", ex:[
+        ["Trap-bar deadlift", 3, 5, 6, "Push the floor away, long spine.", "Dumbbell deadlift", "L"],
+        ["Bulgarian split squat", 2, 8, 10, "Slight forward lean hits glutes.", "Reverse lunge", "lL"],
+        ["Seated leg curl", 2, 10, 12, "Slow on the way back.", "Lying leg curl", "L"],
+        ["Hanging knee raise", 3, 8, 12, "Curl the hips up, no swinging. Log 0 for bodyweight.", "Captain's chair knee raise", "b"],
+        ["Cable woodchop", 3, 10, 12, "Turn through the ribs, arms long, slow on the way back.", "Band woodchop", "l"],
+        ["Dead bug", 2, 8, 12, "Lower back stays glued to the floor. Log 0 for bodyweight.", "Bird dog", "lb"] ]} ]
   },
   harry: {
     goal:'Get stronger while leaning out: full body each time, so even 2 days covers everything.',
@@ -751,12 +755,14 @@ P.train=()=>{
   return`<div class="head"><h2>Train</h2>${viewSeg()}</div>
   <div class="card ${w}" style="margin-bottom:16px"><div class="row sb"><div><h3>${pl.goal}</h3><p class="dim" style="margin-top:6px">${pl.how}</p></div><div style="text-align:right"><div class="big">${n}</div><span class="dim small">of ${t.lifts.join('–')} this week</span></div></div></div>
   ${w==='harry'?`<div class="card" style="margin-bottom:16px;border-color:var(--nut)"><h3>Knee comeback · ${ph[2]}</h3><p style="margin:6px 0">${ph[3]}</p><p class="dim small">Mild discomfort during a set (up to 3 out of 10) is okay if it's gone by the next morning. Sharp pain, swelling, locking or giving way means stop and call whoever cleared you. If they gave you limits, those beat this plan.</p></div>`:''}
-  <div class="g2">${pl.days.map(d=>`<div class="card"><div class="row sb"><h3>${d.name}</h3>${d.id===nx?'<span class="pill">Up next</span>':''}</div><div class="list" style="margin:8px 0 12px">${d.ex.map(e=>`<div><span class="grow">${e[0]}${w==='harry'&&e[6].includes('k')?' <span class="pill n">knee</span>':''}</span><span class="num small dim">${e[1]} × ${e[2]}–${e[3]}${e[6].includes('s')?' sec':e[6].includes('l')?' each':''}</span></div>`).join('')}</div>${mine?`<button class="btn" data-a="start" data-v="${d.id}">Start</button>`:''}</div>`).join('')}</div>
+  <div class="g2">${pl.days.map(d=>`<div class="card"><div class="row sb"><h3>${d.name}</h3>${d.id===nx?'<span class="pill">Up next</span>':''}</div><div class="list" style="margin:8px 0 12px">${d.ex.map(e=>`<div><span class="grow">${e[0]}${w==='harry'&&e[6].includes('k')?' <span class="pill n">knee</span>':''}</span><span class="num small dim">${e[1]} × ${e[2]}–${e[3]}${e[6].includes('s')?' sec':''}${e[6].includes('l')?' each':''}</span></div>`).join('')}</div>${mine?`<button class="btn" data-a="start" data-v="${d.id}">Start</button>`:''}</div>`).join('')}</div>
   <p class="note">About an hour each. Warm up with 5 easy minutes plus 2 to 3 lighter sets of the first lift. Rest 2 to 3 minutes on the big lifts, 60 to 90 seconds on the rest.</p>
+  ${pl.notes?`<div class="card" style="margin-top:16px"><h3>How to run it</h3><div class="list" style="margin-top:6px">${pl.notes.map(x=>`<div><span><b>${x[0]}:</b> ${x[1]}</span></div>`).join('')}</div></div>`:''}
   <div class="g2" style="margin-top:20px"><div class="card"><h3>Recent lifts</h3><div class="list">${wo.slice(0,8).map(x=>`<div><span class="grow">${esc(x.name)}<br><small class="dim">${nice(x.date)} · ${Object.values(x.ex||{}).reduce((s,e)=>s+(e?Object.values(e.sets||{}).length:0),0)} sets</small></span>${mine?`<button class="x" data-a="del" data-v="people/${w}/workouts/${x.id}" aria-label="Delete workout">✕</button>`:''}</div>`).join('')||'<div class="empty">No lifts logged yet.</div>'}</div></div>
   <div class="card"><h3>Other movement</h3>${mine?`<form data-f="move" class="row" style="margin-top:10px"><select id="mt" class="grow" aria-label="Type"><option>Steps</option><option>Walk</option><option>Cardio</option><option>Pilates</option><option>Sport</option><option>Other</option></select><input id="mv" type="number" min="1" required style="width:130px" placeholder="how many" aria-label="Steps or minutes"><button class="btn">Add</button></form>`:''}<div class="list">${vals(`people/${w}/moves`).sort((a,b)=>b.t-a.t).slice(0,7).map(m=>`<div><span class="grow">${esc(m.type)} <small class="dim">${nice(m.date)}</small></span><span class="num small">${N(m.v)} ${m.type==='Steps'?'steps':'min'}</span>${mine?`<button class="x" data-a="del" data-v="people/${w}/moves/${m.id}" aria-label="Delete">✕</button>`:''}</div>`).join('')||'<div class="empty">Walks, steps and cardio go here.</div>'}</div></div></div>`};
+if(active&&!planDay(active.plan)){active=null;ls.del('draft')}
 function liftPage(){const d=planDay(active.plan);
-  return`<div class="head"><h2>${d.name}</h2><button class="btn alt sm" data-a="quit">Discard workout</button></div><div class="card">${d.ex.map((e,i)=>{const s=e[6].includes('s');return`<div class="ex"><div class="row sb"><h4>${i+1}. ${e[0]}</h4><span class="num small">${e[1]} × ${e[2]}–${e[3]}${s?' sec':e[6].includes('l')?' each side':''}</span></div><p class="small">${e[4]} <span class="dim">Swap: ${e[5]}.</span></p><p class="small dim">${advice(me,e)}</p><div class="sets">${active.sets[i].map((x,j)=>`<div class="set"><span>Set ${j+1}</span><input id="w_${i}_${j}" data-set="${i},${j},w" type="number" inputmode="decimal" step="any" min="0" placeholder="${e[6].includes('A')?'assist lb':'lb'}" value="${esc(x.w)}" aria-label="${e[0]} set ${j+1} weight"><input id="r_${i}_${j}" data-set="${i},${j},r" type="number" inputmode="numeric" min="0" placeholder="${s?'sec':'reps'}" value="${esc(x.r)}" aria-label="${e[0]} set ${j+1} ${s?'seconds':'reps'}"><button class="${x.d?'on':''}" data-a="done" data-v="${i},${j}" aria-label="Set ${j+1} done" aria-pressed="${!!x.d}">✓</button></div>`).join('')}</div></div>`}).join('')}</div>
+  return`<div class="head"><h2>${d.name}</h2><button class="btn alt sm" data-a="quit">Discard workout</button></div><div class="card">${d.ex.map((e,i)=>{const s=e[6].includes('s');return`<div class="ex"><div class="row sb"><h4>${i+1}. ${e[0]}</h4><span class="num small">${e[1]} × ${e[2]}–${e[3]}${s?' sec':''}${e[6].includes('l')?' each side':''}</span></div><p class="small">${e[4]} <span class="dim">Swap: ${e[5]}.</span></p><p class="small dim">${advice(me,e)}</p><div class="sets">${active.sets[i].map((x,j)=>`<div class="set"><span>Set ${j+1}</span><input id="w_${i}_${j}" data-set="${i},${j},w" type="number" inputmode="decimal" step="any" min="0" placeholder="${e[6].includes('A')?'assist lb':'lb'}" value="${esc(x.w)}" aria-label="${e[0]} set ${j+1} weight"><input id="r_${i}_${j}" data-set="${i},${j},r" type="number" inputmode="numeric" min="0" placeholder="${s?'sec':'reps'}" value="${esc(x.r)}" aria-label="${e[0]} set ${j+1} ${s?'seconds':'reps'}"><button class="${x.d?'on':''}" data-a="done" data-v="${i},${j}" aria-label="Set ${j+1} done" aria-pressed="${!!x.d}">✓</button></div>`).join('')}</div></div>`}).join('')}</div>
   <div class="card" style="margin-top:16px"><label class="f">How did it go? (${PEOPLE[other()].name} will see this)<input id="wn" data-note maxlength="200" value="${esc(active.note||'')}"></label><button class="btn" style="margin-top:12px;width:100%" data-a="finish">Finish workout</button><p class="note">Only checked-off sets are saved. Close the page and it'll still be here on this device.</p></div>`}
 
 P.progress=()=>{
