@@ -3,7 +3,7 @@
    gear icon > Project settings > General > Your apps > Config. It starts with "AIza".
    It's fine for this to be public on GitHub: your database rules are what keep people out. */
 window.GOOP_FIREBASE = {
-  apiKey: "PASTE-YOUR-API-KEY-HERE",
+  apiKey: "AIzaSyArWQ4ADE40LFZ2Pl4NrJkd8SwkLv0BKkk",
   authDomain: "goop-mode-75869.firebaseapp.com",
   databaseURL: "https://goop-mode-75869-default-rtdb.firebaseio.com",
   projectId: "goop-mode-75869",
